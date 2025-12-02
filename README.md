@@ -1,5 +1,4 @@
 # 📰 سیستم دسته‌بندی اخبار فارسی با NLP و یادگیری ماشین
-**(Persian News Classification System - FastAPI + ML + TF-IDF)**
 
 ![Python](https://img.shields.io/badge/Python-3.10-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Framework-green)
