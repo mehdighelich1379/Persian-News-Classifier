@@ -1,5 +1,6 @@
 # 📰 سیستم دسته‌بندی اخبار فارسی با NLP و یادگیری ماشین
 **(Persian News Classification System - FastAPI + ML + TF-IDF)**
+
 ![Python](https://img.shields.io/badge/Python-3.10-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Framework-green)
 ![ScikitLearn](https://img.shields.io/badge/ML-ScikitLearn-yellow)
@@ -41,7 +42,7 @@
  'مذهبي',
  'ورزشي'
 ]
-
+```
 
 ---
 
@@ -59,14 +60,13 @@
 
 
 
-## 🧪 نمونه درخواست API
-
 ### 🔹 Input JSON
 
 ```json
 {
   "text": "Title: واکنش بازار ارز به تصمیمات جدید اقتصادی دولت\nBody: در پی اعلام بسته جدید سیاست‌های اقتصادی دولت، نرخ ارز در بازار تهران با نوسانات قابل توجهی همراه شد به‌طوری‌که دلار در ساعات ابتدایی معاملات با رشد محسوس مواجه شد اما در ادامه روز با کاهش نسبی به تعادل رسید. کارشناسان اقتصادی معتقدند که دلیل اصلی این نوسانات عدم شفافیت در جزئیات تصمیمات دولتی و انتظار فعالان بازار برای مشخص شدن تکلیف سیاست‌های حمایتی است. در همین حال برخی تحلیلگران هشدار داده‌اند که اگر سیاست‌ها به‌درستی اجرا نشوند، احتمال افزایش دوباره قیمت‌ها در روزهای آینده وجود دارد."
 }
+```
 
 
 ### 🔹 Output JSON
@@ -79,7 +79,7 @@
     "confidence": 0.6362846463178622,
     "input_text": "Title: واکنش بازار ارز به تصمیمات جدید اقتصادی دولت\nBody: در پی اعلام بسته جدید سیاست‌های اقتصادی دولت، نرخ ارز در بازار تهران با نوسانات قابل توجهی همراه شد به‌طوری‌که دلار در ساعات ابتدایی معاملات با رشد محسوس مواجه شد اما در ادامه روز با کاهش نسبی به تعادل رسید. کارشناسان اقتصادی معتقدند که دلیل اصلی این نوسانات عدم شفافیت در جزئیات تصمیمات دولتی و انتظار فعالان بازار برای مشخص شدن تکلیف سیاست‌های حمایتی است. در همین حال برخی تحلیلگران هشدار داده‌اند که اگر سیاست‌ها به‌درستی اجرا نشوند، احتمال افزایش دوباره قیمت‌ها در روزهای آینده وجود دارد."
 }
-
+```
 
 ## 🚀 اجرای پروژه
 
@@ -87,7 +87,7 @@
 
 ```sh
 pip install -r requirements.txt
-
+```
 
 ### ۲) اجرای سرور
 
@@ -95,13 +95,14 @@ pip install -r requirements.txt
 
 ```sh
 uvicorn app.main:app --reload
-
+```
 
 ### ۳) مشاهده Swagger UI
 
 پس از اجرای سرور، می‌توانید مستندات خودکار API را از لینک زیر مشاهده کنید:
-
+```sh
 http://127.0.0.1:8000/docs
+```
 
 ## 📁 ساختار پروژه
 
@@ -109,26 +110,25 @@ http://127.0.0.1:8000/docs
 Persian-News-Classifier/
 │
 ├─ models/
+│   ├─ logisticregression_labelencoder.pkl
+│   ├─ logisticregression_model.pkl
+│   └─ logisticregression_vectorizer.pkl
+│   ├─ multinomialnb_labelencoder.pkl
+│   ├─ multinomialnb_model.pkl
+│   └─ multinomialnb_vectorizer.pkl
+│   ├─ svc_labelencoder.pkl
 │   ├─ svc_model.pkl
-│   ├─ svc_vectorizer.pkl
-│   └─ svc_labelencoder.pkl
+│   └─ svc_vectorizer.pkl
 │
-├─ app/
-│   └─ main.py
+├─ app.py
 │
-├─ utils/
-│   └─ preprocess.py
 │
 ├─ notebooks/
-│   └─ training.ipynb
+│   └─ persian_news_classification.ipynb
 │
-├─ assets/
-│   ├─ swagger_example.png
-│   └─ run_server.png
 │
 ├─ requirements.txt
 ├─ README.md
-└─ .gitignore
 ```
 
 ## 🛠 استفاده از مدل بدون API
@@ -147,7 +147,7 @@ prediction = model.predict(X)[0]
 label = label_encoder.inverse_transform([prediction])[0]
 
 print("Predicted Category:", label)
-
+```
 
 
 
