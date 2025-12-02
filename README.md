@@ -1,79 +1,154 @@
-### Project: Persian News Classification
+# 📰 سیستم دسته‌بندی اخبار فارسی با NLP و یادگیری ماشین
+**(Persian News Classification System - FastAPI + ML + TF-IDF)**
+![Python](https://img.shields.io/badge/Python-3.10-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Framework-green)
+![ScikitLearn](https://img.shields.io/badge/ML-ScikitLearn-yellow)
 
-#### Dataset Overview:
-The dataset contains news articles in Persian with the following columns:
-
-1. newsid: Unique identifier for each news article.
-2. title: The title of the news article.
-3. body: The content/body of the news article.
-4. date: The date when the news article was published.
-5. time: The time when the news article was published.
-6. category: The category to which the news article belongs (e.g., Political, Social, Economic, etc.).
+این پروژه یک مدل NLP است که متن خبر فارسی را دریافت کرده و آن را در یکی از **۱۱ موضوع مختلف** دسته‌بندی می‌کند.
+همچنین مدل میزان **اعتماد (Confidence Score)** را نمایش می‌دهد.
+این سیستم قابلیت اجرا از طریق API را دارد و برای **دیپلوی (Deploy)** آماده است.
 
 ---
 
-### Project Steps:
+## ⭐ ویژگی‌ها
 
-1. Exploratory Data Analysis (EDA):
-   - I started by performing EDA to analyze the dataset and check for any missing values. I found that there were no missing values in the dataset, which made it ready for further processing.
-
-2. Loading Stop Words:
-   - I uploaded a list of stop words (common words like "the", "is", etc., that do not carry significant meaning in text analysis) to remove them later in the preprocessing steps.
-
-3. Text Preprocessing using NLTK and Hazm:
-   - I utilized NLTK and Hazm libraries, which are specialized in Persian text processing. Using these libraries, I performed the following steps:
-     - Created a new dataframe with title, body, and category columns.
-     - Tokenized the text (split the text into individual words) using a line-by-line process.
-     - Removed stop words from the tokenized text.
-     - Applied stemming (using the stemmer.stem() function) to reduce words to their root forms.
-
-4. Feature Extraction with TF-IDF:
-   - I used TF-IDF Vectorizer to transform the text data into numerical features, which is useful for machine learning algorithms to understand the text.
-
-5. Label Encoding:
-   - I encoded the category column using LabelEncoder. There were 10 unique categories in the dataset (e.g., Political, Social, Economic, etc.), so I used the LabelEncoder to assign a numerical label to each category.
-
-6. Model Building:
-   - I used the following algorithms to classify the news articles:
-
-   - SVC (Support Vector Classifier):
-     - I applied an SVC model with a linear kernel.
-     - The model achieved 85% accuracy on the test data.
-     - I visualized the confusion matrix, which showed how well the model predicted each category.
-
-   - CatBoost:
-     - I used the CatBoost algorithm with the following parameters:
-       - Learning Rate: 0.05
-       - Number of Iterations: 300
-       - Task Type: GPU (to speed up training).
-     - The model achieved 80% accuracy on the test data.
-
-   - Random Forest:
-     - I also tried the Random Forest algorithm, which achieved 75% accuracy.
-
-7. Model Saving:
-   - The best-performing model was SVC with 85% accuracy. I saved the following components for future use:
-     - The trained SVC model.
-     - The Tokenizer.
-     - The Stemmer.
-     - The TF-IDF Vectorizer.
-     - The Label Encoder.
+- 🔤 پشتیبانی کامل از زبان فارسی
+- 🧠 پیش‌پردازش کامل شامل: Normalization، Tokenization، Lemmatization، Stopwords Removal
+- 🚀 پیاده‌سازی API با FastAPI
+- 🎯 نمایش دسته پیشنهادی + **۳ دسته برتر**
+- 💾 ذخیره مدل با Joblib
+- 🌐 قابلیت Deployment روی:
+  - Railway
+  - Render
+  - HuggingFace Spaces
+  - Docker
 
 ---
 
-### Conclusion:
+## 🧠 دسته‌های قابل پیش‌بینی
 
-This project demonstrates how text classification techniques can be applied to Persian news articles for automatic categorization. The SVC model performed the best with 85% accuracy, followed by CatBoost (80%) and Random Forest (75%). Key techniques such as TF-IDF, stopword removal, stemming, and Label Encoding played an essential role in preprocessing and feature extraction. The project also showed the practical use of different machine learning algorithms and the importance of selecting the right model for a classification task.
+```python
+[
+ 'آموزشي',
+ 'اجتماعي',
+ 'اقتصادي',
+ 'بهداشتي',
+ 'تاريخي',
+ 'سياسي',
+ 'علمي',
+ 'فرهنگي',
+ 'فقهوحقوق',
+ 'مذهبي',
+ 'ورزشي'
+]
+
 
 ---
 
-### Skills Demonstrated:
-1. Text Preprocessing: Handling Persian text using Hazm and NLTK, including tokenization, stopword removal, and stemming.
-2. Feature Extraction: Using TF-IDF Vectorizer to convert text data into numerical features for machine learning.
+## 📊 مدل و معماری
 
-3. Model Building: Implementing and training machine learning algorithms such as SVC, CatBoost, and Random Forest for classification tasks.
-4. Hyperparameter Tuning: Using CatBoost with custom parameters like learning rate and GPU for faster training.
-5. Model Evaluation: Evaluating models using accuracy and confusion matrix to assess performance.
-6. Model Deployment: Saving and storing the best model along with necessary preprocessing components like tokenizer, stemmer, vectorizer, and label encoder for future use.
+| بخش | تکنولوژی |
+|------|----------|
+| 🤖 مدل یادگیری | [LinearSVC](https://scikit-learn.org/stable/modules/generated/sklearn.svm.LinearSVC.html) |
+| 📊 بردارسازی متن | [TF-IDF Transformer](https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfVectorizer.html) |
+| 🔤 پردازش زبان فارسی | [Hazm](https://github.com/roshan-research/hazm) |
+| ⚡ API Framework | [FastAPI](https://fastapi.tiangolo.com/) |
+| 💾 ذخیره‌سازی مدل | [Joblib](https://joblib.readthedocs.io/en/latest/) |
 
-This project showcases an understanding of text classification and natural language processing (NLP) techniques, which can be applied to a wide range of text-based tasks, including news categorization.
+---
+
+
+
+## 🧪 نمونه درخواست API
+
+### 🔹 Input JSON
+
+```json
+{
+  "text": "Title: واکنش بازار ارز به تصمیمات جدید اقتصادی دولت\nBody: در پی اعلام بسته جدید سیاست‌های اقتصادی دولت، نرخ ارز در بازار تهران با نوسانات قابل توجهی همراه شد به‌طوری‌که دلار در ساعات ابتدایی معاملات با رشد محسوس مواجه شد اما در ادامه روز با کاهش نسبی به تعادل رسید. کارشناسان اقتصادی معتقدند که دلیل اصلی این نوسانات عدم شفافیت در جزئیات تصمیمات دولتی و انتظار فعالان بازار برای مشخص شدن تکلیف سیاست‌های حمایتی است. در همین حال برخی تحلیلگران هشدار داده‌اند که اگر سیاست‌ها به‌درستی اجرا نشوند، احتمال افزایش دوباره قیمت‌ها در روزهای آینده وجود دارد."
+}
+
+
+### 🔹 Output JSON
+
+```json
+{
+    "model": "LinearSVC",
+    "prediction": "اقتصادي",
+    "class_id": 2,
+    "confidence": 0.6362846463178622,
+    "input_text": "Title: واکنش بازار ارز به تصمیمات جدید اقتصادی دولت\nBody: در پی اعلام بسته جدید سیاست‌های اقتصادی دولت، نرخ ارز در بازار تهران با نوسانات قابل توجهی همراه شد به‌طوری‌که دلار در ساعات ابتدایی معاملات با رشد محسوس مواجه شد اما در ادامه روز با کاهش نسبی به تعادل رسید. کارشناسان اقتصادی معتقدند که دلیل اصلی این نوسانات عدم شفافیت در جزئیات تصمیمات دولتی و انتظار فعالان بازار برای مشخص شدن تکلیف سیاست‌های حمایتی است. در همین حال برخی تحلیلگران هشدار داده‌اند که اگر سیاست‌ها به‌درستی اجرا نشوند، احتمال افزایش دوباره قیمت‌ها در روزهای آینده وجود دارد."
+}
+
+
+## 🚀 اجرای پروژه
+
+### ۱) نصب وابستگی‌ها
+
+```sh
+pip install -r requirements.txt
+
+
+### ۲) اجرای سرور
+
+پس از نصب وابستگی‌ها، برای اجرای سرویس FastAPI دستور زیر را اجرا کنید:
+
+```sh
+uvicorn app.main:app --reload
+
+
+### ۳) مشاهده Swagger UI
+
+پس از اجرای سرور، می‌توانید مستندات خودکار API را از لینک زیر مشاهده کنید:
+
+http://127.0.0.1:8000/docs
+
+## 📁 ساختار پروژه
+
+```tree
+Persian-News-Classifier/
+│
+├─ models/
+│   ├─ svc_model.pkl
+│   ├─ svc_vectorizer.pkl
+│   └─ svc_labelencoder.pkl
+│
+├─ app/
+│   └─ main.py
+│
+├─ utils/
+│   └─ preprocess.py
+│
+├─ notebooks/
+│   └─ training.ipynb
+│
+├─ assets/
+│   ├─ swagger_example.png
+│   └─ run_server.png
+│
+├─ requirements.txt
+├─ README.md
+└─ .gitignore
+```
+
+## 🛠 استفاده از مدل بدون API
+
+```python
+from joblib import load
+
+model = load("models/svc_model.pkl")
+vectorizer = load("models/svc_vectorizer.pkl")
+label_encoder = load("models/svc_labelencoder.pkl")
+
+text = "قیمت خودرو دوباره افزایش یافت."
+X = vectorizer.transform([text])
+
+prediction = model.predict(X)[0]
+label = label_encoder.inverse_transform([prediction])[0]
+
+print("Predicted Category:", label)
+
+
+
+
+
