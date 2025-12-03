@@ -3,6 +3,9 @@
 ![Python](https://img.shields.io/badge/Python-3.10-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Framework-green)
 ![ScikitLearn](https://img.shields.io/badge/ML-ScikitLearn-yellow)
+![TensorFlow](https://img.shields.io/badge/DeepLearning-Keras%2FLSTM-red?logo=TensorFlow)
+
+
 
 این پروژه یک مدل NLP است که متن خبر فارسی را دریافت کرده و آن را در یکی از **۱۱ موضوع مختلف** دسته‌بندی می‌کند.
 همچنین مدل میزان **اعتماد (Confidence Score)** را نمایش می‌دهد.
