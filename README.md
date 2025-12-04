@@ -1,6 +1,6 @@
 # 📰 سیستم دسته‌بندی اخبار فارسی با NLP و یادگیری ماشین
 
-![Python](https://img.shields.io/badge/Python-3.10-blue)
+![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Framework-green)
 ![ScikitLearn](https://img.shields.io/badge/ML-ScikitLearn-yellow)
 ![TensorFlow](https://img.shields.io/badge/DeepLearning-Keras%2FLSTM-red?logo=TensorFlow)
